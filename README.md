@@ -54,7 +54,7 @@ A backend REST API built with **Node.js**, **Express.js**, and **MongoDB (Mongoo
 - `NODE_ENV` — Environment mode (`development` or `production`)
 
 ## Live Deployment
-- **API URL:** *(Add your Render / Railway URL here after deployment)*
+- **API URL:** https://task-management-system-2wo2.onrender.com
 
 ## AI Usage Note
 AI assistance was used for project scaffolding, code structure review, and debugging guidance. All endpoints and logic were verified and tested locally and with Postman.

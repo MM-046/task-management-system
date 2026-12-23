@@ -1,4 +1,5 @@
 const express = require('express');
+const path = require('path');
 const cors = require('cors');
 const dotenv = require('dotenv');
 const connectDB = require('./config/db');
@@ -12,11 +13,14 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+app.use('/api/tasks', taskRoutes);
+
+app.use(express.static(path.join(__dirname, 'frontend')));
+
 app.get('/', (req, res) => {
-  res.status(200).json({ message: 'Task Management API is running' });
+  res.sendFile(path.join(__dirname, 'frontend', 'index.html'));
 });
 
-app.use('/api/tasks', taskRoutes);
 app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;

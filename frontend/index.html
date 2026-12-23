@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Management System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Task Management System</h1>
+
+    <div class="stats" id="stats">
+      <div class="stat-card"><span>Total</span><strong id="totalCount">0</strong></div>
+      <div class="stat-card"><span>Pending</span><strong id="pendingCount">0</strong></div>
+      <div class="stat-card"><span>In Progress</span><strong id="progressCount">0</strong></div>
+      <div class="stat-card"><span>Completed</span><strong id="completedCount">0</strong></div>
+    </div>
+
+    <form id="taskForm" class="card">
+      <h2>Add New Task</h2>
+      <input type="text" id="title" placeholder="Task title" required />
+      <textarea id="description" placeholder="Task description"></textarea>
+      <div class="row">
+        <select id="priority">
+          <option value="Low">Low Priority</option>
+          <option value="Medium" selected>Medium Priority</option>
+          <option value="High">High Priority</option>
+        </select>
+        <select id="status">
+          <option value="Pending" selected>Pending</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Completed">Completed</option>
+        </select>
+        <input type="date" id="dueDate" />
+      </div>
+      <button type="submit">Add Task</button>
+    </form>
+
+    <div class="controls card">
+      <input type="text" id="searchInput" placeholder="Search by title..." />
+      <select id="filterStatus">
+        <option value="">All Status</option>
+        <option value="Pending">Pending</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Completed">Completed</option>
+      </select>
+      <select id="filterPriority">
+        <option value="">All Priority</option>
+        <option value="Low">Low</option>
+        <option value="Medium">Medium</option>
+        <option value="High">High</option>
+      </select>
+      <select id="sortSelect">
+        <option value="latest">Newest First</option>
+        <option value="oldest">Oldest First</option>
+        <option value="dueDate">Due Date</option>
+      </select>
+    </div>
+
+    <div id="taskList" class="task-list"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
